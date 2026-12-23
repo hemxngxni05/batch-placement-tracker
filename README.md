@@ -3,8 +3,12 @@
 A full-stack campus placement portal with role-based access control (RBAC), automated eligibility checks, a round-by-round hiring pipeline, and live placement analytics.
 
 ## Live Demo
-* **Frontend:** *(add your Vercel URL after deploying)*
-* **Backend API:** *(add your Render URL after deploying)*
+* **Frontend:** https://batch-placement-tracker.vercel.app
+* **Backend API:** https://batch-placement-tracker.onrender.com
+
+### Demo Credentials
+* **Student:** `student@college.edu` / `password123`
+* **Admin:** `admin@college.edu` / `password123`
 
 ## Problem & Solution
 Managing batch placement drives across spreadsheets makes eligibility checks error-prone and leaves students guessing about application statuses. This portal centralises drives, enforces branch and CGPA cutoffs server-side, prevents duplicate applications, and computes live batch metrics directly in the database.
@@ -43,7 +47,7 @@ Managing batch placement drives across spreadsheets makes eligibility checks err
 ## Run Locally
 
 ```bash
-git clone [https://github.com/hemxngxni05/batch-placement-tracker.git](https://github.com/hemxngxni05/batch-placement-tracker.git)
+git clone https://github.com/hemxngxni05/batch-placement-tracker.git
 cd batch-placement-tracker
 ```
 
