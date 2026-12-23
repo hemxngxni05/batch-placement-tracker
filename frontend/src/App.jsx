@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import AuthPage from './pages/AuthPage';
+import StudentDashboard from './components/StudentDashboard';
+import AdminDashboard from './components/AdminDashboard';
 
 export default function App() {
   const [user, setUser] = useState(() => {
@@ -31,14 +33,11 @@ export default function App() {
         </div>
       </header>
 
-      <div className="card">
-        <h3>Welcome, {user.name}!</h3>
-        <p>You are logged in as <strong>{user.role}</strong>.</p>
-        {user.role === 'student' && (
-          <p>Branch: {user.branch} | CGPA: {user.cgpa}</p>
-        )}
-        <p className="muted">Next step: Drives, Applications & Analytics Dashboard.</p>
-      </div>
+      {user.role === 'admin' ? (
+        <AdminDashboard />
+      ) : (
+        <StudentDashboard user={user} />
+      )}
     </div>
   );
 }
