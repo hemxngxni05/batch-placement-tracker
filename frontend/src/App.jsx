@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AuthPage from './pages/AuthPage';
+import AnalyticsDashboard from './components/AnalyticsDashboard';
 import StudentDashboard from './components/StudentDashboard';
 import AdminDashboard from './components/AdminDashboard';
 
@@ -8,6 +9,11 @@ export default function App() {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved) : null;
   });
+  const [statsKey, setStatsKey] = useState(0);
+
+  const triggerStatsRefresh = () => {
+    setStatsKey((prev) => prev + 1);
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -33,10 +39,12 @@ export default function App() {
         </div>
       </header>
 
+      <AnalyticsDashboard refreshTrigger={statsKey} />
+
       {user.role === 'admin' ? (
-        <AdminDashboard />
+        <AdminDashboard onDataChange={triggerStatsRefresh} />
       ) : (
-        <StudentDashboard user={user} />
+        <StudentDashboard user={user} onDataChange={triggerStatsRefresh} />
       )}
     </div>
   );

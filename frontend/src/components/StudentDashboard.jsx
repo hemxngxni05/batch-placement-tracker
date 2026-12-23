@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
 
-export default function StudentDashboard({ user }) {
+export default function StudentDashboard({ user, onDataChange }) {
   const [drives, setDrives] = useState([]);
   const [myApps, setMyApps] = useState([]);
   const [search, setSearch] = useState('');
@@ -58,6 +58,7 @@ export default function StudentDashboard({ user }) {
       const appsRes = await api.get('/applications/my');
       setMyApps(appsRes.data);
       setMessage('Application submitted successfully.');
+      onDataChange?.();
     } catch (err) {
       setError(err.response?.data?.message || 'Could not apply to drive');
     } finally {

@@ -4,7 +4,7 @@ import api from '../api';
 const BRANCH_OPTIONS = ['CSE', 'DSAI', 'ECE'];
 const STATUS_OPTIONS = ['Applied', 'OA', 'Technical', 'HR', 'Selected', 'Rejected'];
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onDataChange }) {
   const [drives, setDrives] = useState([]);
   const [applications, setApplications] = useState([]);
   const [form, setForm] = useState({
@@ -86,6 +86,7 @@ export default function AdminDashboard() {
         eligibleBranches: ['CSE', 'DSAI', 'ECE'],
       });
       setMessage('Placement drive posted successfully.');
+      onDataChange?.();
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to post drive');
     } finally {
@@ -106,6 +107,7 @@ export default function AdminDashboard() {
         )
       );
       setMessage(`Updated status to ${newStatus}.`);
+      onDataChange?.();
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update status');
     } finally {

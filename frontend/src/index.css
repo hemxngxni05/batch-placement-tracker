@@ -297,3 +297,47 @@ th {
   font-size: 0.85rem;
   width: auto;
 }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid #2563eb;
+}
+
+.stat-card.stat-indigo { border-top-color: #4f46e5; }
+.stat-card.stat-green { border-top-color: #16a34a; }
+.stat-card.stat-amber { border-top-color: #d97706; }
+
+.stat-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+  color: #111827;
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.chart-card {
+  margin-bottom: 1.5rem;
+}
